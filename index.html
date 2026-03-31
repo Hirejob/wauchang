@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1574606586981814');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1574606586981814&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>完全娛樂｜留言風向觀察員</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f5f0e8;
+    --accent: #e8370f;
+    --muted: #7a7268;
+    --line: #d4cfc5;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 480px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.6;
+  }
+
+  /* ══ HERO ══ */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 28px 48px;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 40px, transparent 40px, transparent 50px);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(42px, 11vw, 64px);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(245,240,232,0.55);
+    margin-top: 16px;
+    margin-bottom: 32px;
+    letter-spacing: 0.04em;
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  .hero-hook {
+    font-size: 15px;
+    color: rgba(245,240,232,0.75);
+    line-height: 1.85;
+    margin-bottom: 40px;
+  }
+  .hero-hook strong { color: var(--cream); font-weight: 700; }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 18px 50px 18px 24px;
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 5px 5px 0 var(--gold);
+  }
+  .cta-btn::after {
+    content: '→';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+  }
+  .cta-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--gold);
+  }
+
+  .ticker {
+    margin-top: 36px;
+    overflow: hidden;
+    border-top: 1px solid rgba(245,240,232,0.12);
+    border-bottom: 1px solid rgba(245,240,232,0.12);
+    padding: 8px 0;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 40px;
+    animation: ticker 18s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.3);
+    font-weight: 500;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ══ SECTIONS ══ */
+  .section {
+    padding: 52px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: var(--accent);
+    display: block;
+  }
+
+  .section-heading {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-body {
+    font-size: 14.5px;
+    color: #3a3530;
+    line-height: 1.85;
+  }
+
+  .what-block {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px 24px;
+    margin-top: 20px;
+    position: relative;
+  }
+  .what-block::before {
+    content: '「';
+    position: absolute;
+    top: -18px;
+    left: 18px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 72px;
+    color: var(--accent);
+    opacity: 0.6;
+    line-height: 1;
+  }
+  .what-block p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 600;
+  }
+
+  .task-list {
+    list-style: none;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .task-list li {
+    background: #fff;
+    padding: 16px 18px;
+    font-size: 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border-left: 3px solid transparent;
+  }
+  .task-list li:nth-child(odd) { background: #faf7f2; }
+  .task-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--line);
+    line-height: 1;
+    min-width: 28px;
+  }
+  .task-cta-note {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+
+  .fit-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .fit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .fit-check {
+    width: 28px;
+    height: 28px;
+    background: var(--ink);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .fit-text { font-size: 14px; line-height: 1.7; color: #2a2520; }
+
+  .work-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .pill {
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .salary-block {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 32px 24px;
+    margin-top: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .salary-block::before {
+    content: '$';
+    position: absolute;
+    right: -20px;
+    bottom: -30px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 160px;
+    color: rgba(255,255,255,0.04);
+    font-weight: 900;
+  }
+  .salary-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .salary-amount {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .salary-range {
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ══ CLOSING ══ */
+  .closing-section {
+    padding: 52px 28px;
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+  }
+  .closing-heading {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+  .closing-heading em { font-style: normal; color: var(--accent); }
+  .closing-body {
+    font-size: 14px;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.9;
+    margin-bottom: 36px;
+  }
+  .cta-note {
+    font-size: 12px;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.08em;
+    margin-top: 16px;
+  }
+
+  .footer {
+    padding: 20px 28px;
+    background: #080808;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 0.15em;
+  }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUpIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUpIn 0.7s ease both; }
+  .hero-eyebrow  { animation-delay: 0.1s; }
+  .hero-title    { animation-delay: 0.25s; }
+  .hero-subtitle { animation-delay: 0.35s; }
+  .hero-hook     { animation-delay: 0.45s; }
+  .cta-btn       { animation-delay: 0.55s; }
+  .ticker        { animation-delay: 0.65s; }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-eyebrow">完全娛樂 — 現正招募</div>
+  <h1 class="hero-title">
+    看留言<br>
+    <em>就是你的</em>
+    專長
+  </h1>
+  <p class="hero-subtitle">留言風向觀察員 🕵️‍♀️</p>
+  <p class="hero-hook">
+    滑貼文滑到一半，<strong>先去看留言</strong>？<br>
+    會默默判斷「這句一定爆」？<br><br>
+    恭喜你——這份工作你已經會一半了。
+  </p>
+  <a href="https://lin.ee/Sc1bq1p" class="cta-btn">立即了解，把直覺變收入</a>
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">遠端工作</span>
+      <span class="ticker-item">時間彈性</span>
+      <span class="ticker-item">時薪 NT$200–250</span>
+      <span class="ticker-item">有完整教學</span>
+      <span class="ticker-item">不用進公司</span>
+      <span class="ticker-item">遠端工作</span>
+      <span class="ticker-item">時間彈性</span>
+      <span class="ticker-item">時薪 NT$200–250</span>
+      <span class="ticker-item">有完整教學</span>
+      <span class="ticker-item">不用進公司</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHAT WE DO ══ -->
+<section class="section fade-up">
+  <p class="section-label">我們在做什麼</p>
+  <h2 class="section-heading">把留言區<br>變成有用的內容</h2>
+  <p class="section-body">有些留言會爆，不是運氣——是因為它剛好講中了大家心裡的話。</p>
+  <div class="what-block">
+    <p>我們要做的，就是把這些留言<br>找出來、整理好。</p>
+  </div>
+</section>
+
+<!-- ══ TASKS ══ -->
+<section class="section fade-up">
+  <p class="section-label">你會做的事</p>
+  <h2 class="section-heading">其實就這幾件</h2>
+  <ul class="task-list">
+    <li><span class="task-num">01</span><span>滑熱門貼文（就是你平常在做的）</span></li>
+    <li><span class="task-num">02</span><span>看留言區，找出按讚多的留言</span></li>
+    <li><span class="task-num">03</span><span>判斷哪些有感、有梗、有共鳴</span></li>
+    <li><span class="task-num">04</span><span>簡單整理回傳（不用寫長文）</span></li>
+  </ul>
+  <div class="task-cta-note">說白一點：幫我們找出會紅的留言</div>
+</section>
+
+<!-- ══ FIT CHECK ══ -->
+<section class="section fade-up">
+  <p class="section-label">適合什麼人</p>
+  <h2 class="section-heading">這份工作<br>很吃一種感覺</h2>
+  <div class="fit-grid">
+    <div class="fit-item">
+      <div class="fit-check">✓</div>
+      <p class="fit-text">很愛看留言區，有時甚至比內文看更久</p>
+    </div>
+    <div class="fit-item">
+      <div class="fit-check">✓</div>
+      <p class="fit-text">看到某句話，會直覺覺得「這個很有感」</p>
+    </div>
+    <div class="fit-item">
+      <div class="fit-check">✓</div>
+      <p class="fit-text">會注意大家在吵什麼、在笑什麼</p>
+    </div>
+  </div>
+  <p class="section-body" style="margin-top:18px; font-size:13.5px; color: var(--muted);">如果你常有這些反應，其實就是我們在找的人。</p>
+</section>
+
+<!-- ══ WORK STYLE ══ -->
+<section class="section fade-up">
+  <p class="section-label">工作方式</p>
+  <h2 class="section-heading">完全自由，<br>你說了算</h2>
+  <div class="work-pills">
+    <div class="pill">🏠 遠端，不用進公司</div>
+    <div class="pill">⏰ 時間彈性，自行安排</div>
+    <div class="pill">📖 有完整教學</div>
+  </div>
+</section>
+
+<!-- ══ SALARY ══ -->
+<section class="section fade-up" style="border-bottom:none;">
+  <p class="section-label">薪資</p>
+  <h2 class="section-heading">把直覺<br>換成收入</h2>
+  <div class="salary-block">
+    <p class="salary-label">時薪</p>
+    <div class="salary-amount">NT$ 200–250</div>
+    <p class="salary-range">依熟練度調整</p>
+  </div>
+</section>
+
+<!-- ══ CLOSING CTA ══ -->
+<section class="closing-section">
+  <h2 class="closing-heading">
+    你常覺得<br>
+    <em>「這句一定會紅」</em><br>
+    那就來試試
+  </h2>
+  <p class="closing-body">
+    這不是很難的工作，也不是隨便滑滑就好。<br>
+    差別在於你有沒有「看懂內容」。<br><br>
+    不用準備很多，先看看再說。
+  </p>
+  <a href="https://lin.ee/Sc1bq1p" class="cta-btn">立即了解，把直覺變收入</a>
+  <p class="cta-note">點進來看，沒有任何壓力</p>
+</section>
+
+<footer class="footer">
+  © 完全娛樂｜留言風向觀察員招募
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
